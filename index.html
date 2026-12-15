@@ -1,0 +1,1514 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>URBAN MODA — La moda urbana que define quién sos</title>
+  <meta name="description" content="URBAN MODA: indumentaria urbana minimalista y contemporánea en Argentina. Remeras oversize, pantalones cargo, buzos, camperas y accesorios con envíos a todo el país." />
+  <meta name="theme-color" content="#111111" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #FAF9F6;
+      --surface: #F2EFEA;
+      --white: #FFFFFF;
+      --ink: #111111;
+      --ink-soft: #27272A;
+      --muted: #57534E;
+      --subtle: #78716C;
+      --sand: #D6C7B2;
+      --sand-bg: #EAE3D9;
+      --border: rgba(17, 17, 17, 0.1);
+      --font-display: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --radius: 3px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--canvas);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, .font-display { font-family: var(--font-display); margin: 0; }
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; touch-action: manipulation; }
+    button { cursor: pointer; border: 0; background: none; padding: 0; color: inherit; }
+
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+    @media (min-width: 640px) { .container { padding: 0 24px; } }
+    @media (min-width: 1024px) { .container { padding: 0 32px; } }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    .top-banner {
+      background: var(--ink);
+      color: var(--canvas);
+      font-size: 12px;
+      padding: 8px 36px;
+      text-align: center;
+      position: relative;
+    }
+    .top-banner button {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #A8A29E;
+      padding: 4px 6px;
+      font-size: 13px;
+    }
+    .top-banner button:hover { color: var(--white); }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 249, 246, 0.94);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--ink);
+      transition: width 0.2s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      position: relative;
+      transition: background 0.2s;
+    }
+    .icon-btn:hover { background: #EFECE6; }
+    .count-badge {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      background: var(--ink);
+      color: var(--canvas);
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 16px;
+      text-align: center;
+    }
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--ink);
+      color: var(--canvas);
+      border-radius: var(--radius);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .cart-btn:hover { background: var(--ink-soft); }
+    .mobile-menu-btn { display: inline-flex; }
+    @media (min-width: 768px) { .mobile-menu-btn { display: none; } }
+
+    .search-bar-wrap, .mobile-nav {
+      border-top: 1px solid var(--border);
+      background: var(--canvas);
+      padding: 12px 0;
+    }
+    .search-form { max-width: 720px; margin: 0 auto; display: flex; gap: 10px; }
+    .input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      background: var(--white);
+      border: 1px solid rgba(17,17,17,0.16);
+      border-radius: var(--radius);
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .input:focus { outline: none; border-color: var(--ink); }
+    .mobile-nav a {
+      display: block;
+      padding: 12px 4px;
+      font-size: 15px;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(17,17,17,0.06);
+    }
+    .mobile-nav a:last-child { border-bottom: 0; }
+
+    .hero {
+      position: relative;
+      min-height: 540px;
+      background: var(--ink);
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) { .hero { min-height: 620px; } }
+    @media (min-width: 1024px) { .hero { min-height: 680px; } }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.86) 0%, rgba(0,0,0,0.45) 50%, rgba(0,0,0,0.16) 100%);
+    }
+    .hero-content { position: relative; z-index: 2; width: 100%; padding: 120px 0 56px; color: var(--white); }
+    .hero-kicker { font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sand); }
+    .hero-title {
+      margin-top: 12px;
+      font-size: clamp(2.4rem, 5.2vw, 4.25rem);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .hero-sub { margin-top: 16px; font-size: clamp(1rem, 2vw, 1.25rem); color: #E7E5E4; max-width: 560px; }
+    .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 26px; background: var(--canvas); color: var(--ink);
+      font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      border-radius: var(--radius); transition: background 0.2s, transform 0.2s; white-space: nowrap;
+    }
+    .btn-primary:hover { background: var(--sand); }
+    .btn-dark {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; background: var(--ink); color: var(--canvas);
+      font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      border-radius: var(--radius); transition: background 0.2s; white-space: nowrap;
+    }
+    .btn-dark:hover { background: var(--ink-soft); }
+    .btn-outline-light {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 14px 24px; border: 1px solid rgba(255,255,255,0.42); color: var(--white);
+      font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      border-radius: var(--radius); transition: background 0.2s; white-space: nowrap;
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.1); }
+    .btn-outline-dark {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border: 1px solid rgba(17,17,17,0.22); background: var(--white); color: var(--ink);
+      font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      border-radius: var(--radius); transition: background 0.2s; white-space: nowrap;
+    }
+    .btn-outline-dark:hover { background: #EFECE6; }
+
+    .section { padding: 64px 0; }
+    @media (min-width: 768px) { .section { padding: 84px 0; } }
+    .section-border { border-top: 1px solid var(--border); }
+    .section-header { display: flex; flex-direction: column; gap: 16px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+    @media (min-width: 768px) { .section-header { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+    .kicker { font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--subtle); }
+    .section-title { margin-top: 8px; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; letter-spacing: -0.015em; }
+    .section-desc { font-size: 14px; color: var(--muted); max-width: 440px; }
+
+    .cat-grid { margin-top: 32px; display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 640px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .cat-grid { grid-template-columns: repeat(4, 1fr); } }
+    .cat-card {
+      position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #E8E4DC;
+      border-radius: var(--radius); text-align: left; transition: transform 0.2s;
+    }
+    .cat-card:hover { transform: translateY(-2px); }
+    .cat-card.wide { min-height: 280px; }
+    @media (min-width: 640px) { .cat-card.wide { grid-column: span 2; aspect-ratio: auto; height: 100%; } }
+    .cat-card.active { box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--ink); }
+    .cat-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .cat-card:hover img { transform: scale(1.04); }
+    .cat-scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.22) 55%, transparent 100%); }
+    .cat-body { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; color: var(--white); }
+    .cat-count { font-size: 12px; color: var(--sand); }
+    .cat-title { margin-top: 4px; font-size: 20px; font-weight: 600; }
+    .cat-sub { margin-top: 2px; font-size: 12px; color: rgba(255,255,255,0.82); }
+
+    .spotlight-grid { margin-top: 48px; display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 768px) { .spotlight-grid { grid-template-columns: repeat(2, 1fr); } }
+    .spotlight-card { padding: 32px; border-radius: var(--radius); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+    .spotlight-dark { background: var(--ink); color: var(--canvas); }
+    .spotlight-sand { background: var(--sand-bg); color: var(--ink); border: 1px solid var(--border); }
+
+    .catalog-top { display: flex; flex-direction: column; gap: 20px; }
+    @media (min-width: 1024px) { .catalog-top { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+    .tabs-scroll { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      padding: 8px 16px; font-size: 12px; font-weight: 500;
+      border: 1px solid rgba(17,17,17,0.14); background: var(--white); color: var(--muted);
+      border-radius: var(--radius); white-space: nowrap; transition: all 0.2s;
+    }
+    .tab-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .tab-btn.active { background: var(--ink); color: var(--canvas); border-color: var(--ink); }
+
+    .filters-bar {
+      margin-top: 18px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .filter-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+    .select {
+      height: 36px; padding: 0 10px; background: var(--white);
+      border: 1px solid rgba(17,17,17,0.16); border-radius: var(--radius);
+      font-size: 12px; font-weight: 500; color: var(--ink);
+    }
+
+    .products-grid { margin-top: 32px; display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 640px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .products-grid { grid-template-columns: repeat(3, 1fr); gap: 30px; } }
+
+    .product-card {
+      display: flex; flex-direction: column; background: var(--white);
+      border: 1px solid var(--border); border-radius: var(--radius); transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .product-card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,0.06); }
+    .product-media { position: relative; aspect-ratio: 3 / 4; background: #EFECE6; overflow: hidden; }
+    .product-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .product-card:hover .product-media img { transform: scale(1.03); }
+    .product-tag {
+      position: absolute; top: 12px; left: 12px; padding: 4px 10px;
+      background: rgba(250,249,246,0.92); font-size: 11px; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink);
+    }
+    .fav-btn {
+      position: absolute; top: 12px; right: 12px; width: 38px; height: 38px;
+      background: rgba(250,249,246,0.92); border-radius: var(--radius);
+      display: inline-flex; align-items: center; justify-content: center; transition: background 0.2s;
+    }
+    .fav-btn:hover { background: var(--white); }
+
+    .product-body { padding: 18px; display: flex; flex: 1; flex-direction: column; }
+    .product-cat { font-size: 12px; color: var(--subtle); }
+    .product-name {
+      margin-top: 4px; text-align: left; font-family: var(--font-display);
+      font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.3;
+    }
+    .product-name:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .price-row { margin-top: 6px; display: flex; align-items: baseline; gap: 10px; }
+    .price-now { font-size: 15px; font-weight: 600; }
+    .price-old { font-size: 12px; color: var(--subtle); text-decoration: line-through; }
+
+    .swatch-row { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
+    .swatches { display: flex; gap: 6px; }
+    .swatch { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.22); transition: transform 0.15s; }
+    .swatch.active { box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--ink); transform: scale(1.06); }
+
+    .sizes-label { margin-top: 12px; display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .sizes-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+    .size-btn {
+      height: 32px; font-size: 11px; font-weight: 500;
+      border: 1px solid rgba(17,17,17,0.14); border-radius: var(--radius); color: var(--muted); transition: all 0.15s;
+    }
+    .size-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .size-btn.active { background: var(--ink); color: var(--canvas); border-color: var(--ink); }
+
+    .card-actions { margin-top: auto; padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .card-actions .btn-dark, .card-actions .btn-outline-dark { width: 100%; height: 40px; }
+
+    .social-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gallery-grid { margin-top: 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (min-width: 768px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1024px) { .gallery-grid { grid-template-columns: repeat(6, 1fr); } }
+    .gallery-item { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #EFECE6; border-radius: var(--radius); }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-overlay {
+      position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 60%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 12px;
+      color: var(--white); opacity: 0; transition: opacity 0.2s;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    @media (max-width: 639px) { .gallery-overlay { opacity: 1; } }
+
+    .site-footer { background: var(--ink); color: #E7E5E4; padding: 60px 0 32px; border-top: 1px solid rgba(255,255,255,0.1); }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 36px; }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .footer-grid { grid-template-columns: repeat(4, 1fr); } }
+    .footer-h { font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); }
+    .footer-list { list-style: none; padding: 0; margin: 14px 0 0; font-size: 12px; color: #A8A29E; display: flex; flex-direction: column; gap: 9px; }
+    .footer-bottom {
+      margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex; flex-direction: column; gap: 10px; font-size: 12px; color: #A8A29E;
+    }
+    @media (min-width: 640px) { .footer-bottom { flex-direction: row; justify-content: space-between; align-items: center; } }
+
+    .floating-wa {
+      position: fixed; bottom: 20px; right: 20px; z-index: 40; height: 48px; padding: 0 18px;
+      border-radius: 999px; background: var(--ink); color: var(--canvas); border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25); display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .floating-wa:hover { background: var(--ink-soft); transform: translateY(-2px); }
+
+    .backdrop {
+      position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.55);
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; justify-content: flex-end;
+    }
+    .backdrop.center { justify-content: center; align-items: center; padding: 16px; }
+    .drawer {
+      width: 100%; max-width: 430px; height: 100%; background: var(--canvas);
+      display: flex; flex-direction: column; box-shadow: -10px 0 30px rgba(0,0,0,0.2); overscroll-behavior: contain;
+    }
+    .drawer-head { padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+    .drawer-item { display: flex; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .drawer-thumb { width: 76px; height: 100px; object-fit: cover; background: #EFECE6; border-radius: var(--radius); flex-shrink: 0; }
+    .qty-box { display: inline-flex; align-items: center; border: 1px solid rgba(17,17,17,0.16); background: var(--white); border-radius: var(--radius); }
+    .qty-box button { width: 30px; height: 30px; font-weight: 600; }
+    .qty-box span { width: 28px; text-align: center; font-size: 12px; font-weight: 600; }
+
+    .modal-card {
+      position: relative; width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto;
+      background: var(--canvas); border-radius: var(--radius); display: grid; grid-template-columns: 1fr;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.3);
+    }
+    @media (min-width: 768px) { .modal-card { grid-template-columns: 1fr 1fr; } }
+
+    .toast-stack { position: fixed; bottom: 80px; left: 16px; z-index: 60; display: flex; flex-direction: column; gap: 8px; max-width: 360px; }
+    .toast {
+      background: var(--ink); color: var(--canvas); padding: 12px 16px; border-radius: var(--radius);
+      font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.22);
+    }
+    .img-fallback {
+      width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #E8E4DC; color: var(--muted); padding: 20px; text-align: center; font-size: 12px;
+    }
+    .hidden { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="top-banner" class="top-banner">
+    <span>Envíos gratis a todo el país desde $140.000 ARS · 3 cuotas sin interés</span>
+    <button type="button" id="close-banner-btn" aria-label="Ocultar aviso">✕</button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand">URBAN MODA</a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#catalogo" data-nav-cat="todos">Catálogo</a>
+        <a href="#catalogo" data-nav-cat="ofertas">Ofertas</a>
+        <a href="#comunidad">Comunidad</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="toggle-search-btn" class="icon-btn" aria-label="Buscar productos">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+
+        <button type="button" id="open-favs-btn" class="icon-btn" aria-label="Abrir favoritos">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span id="favs-count" class="count-badge hidden tabular-nums">0</span>
+        </button>
+
+        <button type="button" id="open-cart-btn" class="cart-btn" aria-label="Abrir carrito">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Carrito</span>
+          <span id="cart-count" class="tabular-nums">(0)</span>
+        </button>
+
+        <button type="button" id="toggle-mobile-menu" class="icon-btn mobile-menu-btn" aria-label="Abrir menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="header-search-wrap" class="search-bar-wrap hidden">
+      <div class="container">
+        <form id="header-search-form" class="search-form">
+          <label for="header-search-input" class="sr-only">Buscar prendas</label>
+          <input id="header-search-input" type="search" class="input" placeholder="Buscar remeras, cargo, buzos, beige..." />
+          <button type="submit" class="btn-dark">Buscar</button>
+        </form>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav container hidden" aria-label="Menú móvil">
+      <a href="#inicio">Inicio</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#catalogo" data-nav-cat="todos">Catálogo</a>
+      <a href="#catalogo" data-nav-cat="ofertas">Ofertas</a>
+      <a href="#comunidad">Comunidad</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <img id="hero-img" class="hero-img" alt="Modelos vistiendo la nueva colección urbana de URBAN MODA" />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="container">
+          <p class="hero-kicker">Colección Otoño / Invierno</p>
+          <h1 class="hero-title">VESTÍ TU ESTILO</h1>
+          <p class="hero-sub">La moda urbana que define quién sos</p>
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn-primary">EXPLORAR COLECCIÓN →</a>
+            <button type="button" id="hero-new-btn" class="btn-outline-light">Ver nuevos ingresos</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="categorias" class="container section">
+      <div class="section-header">
+        <div>
+          <p class="kicker">Explorá por línea</p>
+          <h2 class="section-title">Categorías principales</h2>
+        </div>
+        <p class="section-desc">Prendas esenciales diseñadas en paleta neutra — negro, blanco, gris y beige — para combinar sin esfuerzo.</p>
+      </div>
+
+      <div id="categories-grid" class="cat-grid"></div>
+
+      <div class="spotlight-grid">
+        <div class="spotlight-card spotlight-dark">
+          <div>
+            <p class="kicker" style="color: var(--sand);">Nueva Colección</p>
+            <h3 style="margin-top:8px; font-size:26px;">Cápsula Monocromo 2026</h3>
+            <p style="margin-top:12px; font-size:14px; color:#D6D3D1;">Cortes arquitectónicos en algodón pesado, gabardina técnica y lino sastrero. Talles XS a XXL.</p>
+          </div>
+          <div>
+            <button type="button" class="btn-primary" data-jump-cat="nuevos-ingresos">Ver nuevos ingresos →</button>
+          </div>
+        </div>
+
+        <div class="spotlight-card spotlight-sand">
+          <div>
+            <p class="kicker">Ofertas Especiales</p>
+            <h3 style="margin-top:8px; font-size:26px;">Selección de Temporada · Hasta 20% OFF</h3>
+            <p style="margin-top:12px; font-size:14px; color:#44403C;">Descuentos directos en bombers técnicas, buzos de frisa pesada, remeras esenciales y accesorios urbanos.</p>
+          </div>
+          <div>
+            <button type="button" class="btn-dark" data-jump-cat="ofertas">Explorar ofertas →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo" class="container section section-border">
+      <div class="catalog-top">
+        <div>
+          <p class="kicker">Catálogo Oficial</p>
+          <h2 class="section-title">Productos destacados y colección completa</h2>
+        </div>
+        <div style="width:100%; max-width:340px;">
+          <label for="catalog-search" class="sr-only">Buscar en el catálogo</label>
+          <input id="catalog-search" type="search" class="input" placeholder="Buscar prenda, color o material..." />
+        </div>
+      </div>
+
+      <div id="category-tabs" class="tabs-scroll" role="tablist" aria-label="Filtrar por categoría"></div>
+
+      <div class="filters-bar">
+        <div class="filter-group">
+          <label class="filter-item">
+            <span>Talle:</span>
+            <select id="filter-size" class="select">
+              <option value="all">Todos</option>
+              <option value="XS">XS</option>
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+              <option value="XXL">XXL</option>
+            </select>
+          </label>
+
+          <label class="filter-item">
+            <span>Color:</span>
+            <select id="filter-color" class="select">
+              <option value="all">Todos</option>
+              <option value="Negro">Negro</option>
+              <option value="Blanco">Blanco</option>
+              <option value="Gris">Gris</option>
+              <option value="Beige">Beige</option>
+            </select>
+          </label>
+
+          <button type="button" id="reset-filters-btn" class="hidden" style="font-size:12px; font-weight:600; text-decoration:underline;">
+            Limpiar filtros
+          </button>
+        </div>
+
+        <div class="filter-group">
+          <span id="products-count" class="tabular-nums" style="font-size:12px; color:var(--muted);"></span>
+          <select id="sort-select" class="select" aria-label="Ordenar productos">
+            <option value="featured">Ordenar: Destacados</option>
+            <option value="newest">Ordenar: Nuevos ingresos</option>
+            <option value="price-asc">Precio: Menor a mayor</option>
+            <option value="price-desc">Precio: Mayor a menor</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="products-grid" class="products-grid"></div>
+    </section>
+
+    <section id="comunidad" class="container section section-border">
+      <div class="section-header">
+        <div>
+          <p class="kicker">Comunidad & Lookbook</p>
+          <h2 class="section-title">Estilo urbano en la calle</h2>
+        </div>
+        <div id="social-links-bar" class="social-links"></div>
+      </div>
+      <div id="social-gallery" class="gallery-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="brand" style="color:#fff;">URBAN MODA</p>
+          <p style="margin-top:12px; font-size:13px; color:#A8A29E;">La moda urbana que define quién sos. Diseño minimalista, telas de alto gramaje y confección contemporánea.</p>
+          <ul class="footer-list">
+            <li>Palermo Soho, Buenos Aires, Argentina</li>
+            <li><a href="mailto:hola@urbanmoda.com.ar">hola@urbanmoda.com.ar</a></li>
+            <li><a id="footer-wa-link" target="_blank" rel="noopener noreferrer">WhatsApp: +54 9 11 5555-0192</a></li>
+            <li>Lunes a Sábado de 10:00 a 20:00 hs</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-h">Métodos de pago</h3>
+          <ul class="footer-list">
+            <li>Tarjetas de crédito (3 cuotas sin interés)</li>
+            <li>Tarjetas de débito</li>
+            <li>Mercado Pago</li>
+            <li>Transferencia bancaria (10% OFF)</li>
+            <li>Efectivo en showroom</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-h">Envíos a todo el país</h3>
+          <ul class="footer-list">
+            <li>Andreani y Correo Argentino a domicilio o sucursal</li>
+            <li>Moto mensajería en 24 hs para CABA y GBA</li>
+            <li>Envío gratis en compras desde $140.000 ARS</li>
+            <li>Retiro sin cargo en showroom Palermo</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-h">Cambios y devoluciones</h3>
+          <ul class="footer-list">
+            <li>30 días corridos para cambios o devoluciones sin cargo adicional.</li>
+            <li>La prenda debe conservar su etiqueta y estado original.</li>
+            <li>Primer cambio de talle en AMBA sin costo.</li>
+          </ul>
+          <div id="footer-socials" style="margin-top:18px; display:flex; gap:12px; font-size:12px;"></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="footer-year"></span> URBAN MODA. Todos los derechos reservados.</p>
+        <p>Precios expresados en Pesos Argentinos (ARS).</p>
+      </div>
+    </div>
+  </footer>
+
+  <a id="floating-wa" class="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D6C7B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <div id="cart-backdrop" class="backdrop hidden" role="dialog" aria-modal="true" aria-label="Carrito de compras">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <h2 id="cart-drawer-title" style="font-size:18px; font-weight:600;">Tu carrito (0)</h2>
+        <button type="button" id="close-cart-btn" class="icon-btn" aria-label="Cerrar carrito">✕</button>
+      </div>
+      <div id="cart-shipping-bar" style="padding:12px 24px; background:var(--surface); border-bottom:1px solid var(--border); font-size:12px;"></div>
+      <div id="cart-items-list" class="drawer-body"></div>
+      <div id="cart-footer" style="padding:20px 24px; background:var(--white); border-top:1px solid var(--border);"></div>
+    </aside>
+  </div>
+
+  <div id="favs-backdrop" class="backdrop hidden" role="dialog" aria-modal="true" aria-label="Favoritos">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <h2 id="favs-drawer-title" style="font-size:18px; font-weight:600;">Favoritos (0)</h2>
+        <button type="button" id="close-favs-btn" class="icon-btn" aria-label="Cerrar favoritos">✕</button>
+      </div>
+      <div id="favs-items-list" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <div id="detail-backdrop" class="backdrop center hidden" role="dialog" aria-modal="true" aria-label="Detalle del producto">
+    <div id="detail-modal-card" class="modal-card"></div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =========================================================
+       * CONFIGURACIÓN DE URBAN MODA
+       * Editá tu número de WhatsApp y enlaces sociales acá.
+       * ========================================================= */
+      const WHATSAPP_NUMBER = '5491155550192';
+      const FREE_SHIPPING_ARS = 140000;
+
+      const SOCIAL_LINKS = {
+        instagram: 'https://instagram.com/urbanmoda.ar',
+        tiktok: 'https://tiktok.com/@urbanmoda.ar',
+        facebook: 'https://facebook.com/urbanmoda.ar',
+      };
+
+      /* Fotografías reales de catálogo urbano verificadas */
+      const IMAGES = {
+        hero: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1600&q=85',
+        remeraHombres: 'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=1000&q=80',
+        conjuntoMujeres: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=80',
+        buzoCampera: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=1000&q=80',
+        pantalonCargo: 'https://images.unsplash.com/photo-1760624294535-40dfdc84a48f?auto=format&fit=crop&w=1000&q=80',
+        zapatillas: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1000&q=80',
+        accesorios: 'https://images.unsplash.com/photo-1571867424485-369464ed33cc?auto=format&fit=crop&w=1000&q=80',
+      };
+
+      const COLOR_MAP = {
+        Negro: '#18181B',
+        Blanco: '#FAF9F6',
+        Gris: '#71717A',
+        Beige: '#D6C7B2',
+      };
+
+      const CATEGORY_SECTIONS = [
+        { slug: 'hombres', title: 'Hombres', subtitle: 'Siluetas amplias y sastrería relajada', image: IMAGES.remeraHombres, pos: '50% 20%' },
+        { slug: 'mujeres', title: 'Mujeres', subtitle: 'Líneas limpias y capas neutras', image: IMAGES.conjuntoMujeres, pos: '50% 20%' },
+        { slug: 'remeras', title: 'Remeras', subtitle: 'Algodón peinado heavyweight 260 g', image: IMAGES.remeraHombres, pos: '50% 35%' },
+        { slug: 'pantalones', title: 'Pantalones', subtitle: 'Cargo sastrero, pinzas y wide leg', image: IMAGES.pantalonCargo, pos: '50% 60%' },
+        { slug: 'buzos-camperas', title: 'Buzos y camperas', subtitle: 'Frisa pesada y bombers técnicas', image: IMAGES.buzoCampera, pos: '50% 30%' },
+        { slug: 'accesorios', title: 'Accesorios', subtitle: 'Zapatillas urbanas, bolsos y gorros', image: IMAGES.zapatillas, pos: '50% 50%' },
+        { slug: 'nuevos-ingresos', title: 'Nuevos ingresos', subtitle: 'Cápsula Otoño / Invierno', image: IMAGES.hero, pos: '50% 25%', wide: true },
+      ];
+
+      const CATEGORY_TABS = [
+        { slug: 'todos', label: 'Todos' },
+        { slug: 'nuevos-ingresos', label: 'Nuevos ingresos' },
+        { slug: 'hombres', label: 'Hombres' },
+        { slug: 'mujeres', label: 'Mujeres' },
+        { slug: 'remeras', label: 'Remeras' },
+        { slug: 'pantalones', label: 'Pantalones' },
+        { slug: 'buzos-camperas', label: 'Buzos y camperas' },
+        { slug: 'accesorios', label: 'Accesorios' },
+        { slug: 'ofertas', label: 'Ofertas' },
+      ];
+
+      const PRODUCTS = [
+        {
+          id: 'um-01',
+          name: 'Remera Boxy Wash Carbono',
+          categoryLabel: 'Hombres · Remeras',
+          categories: ['hombres', 'remeras', 'nuevos-ingresos'],
+          priceARS: 42900,
+          sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+          colors: ['Negro', 'Blanco', 'Gris', 'Beige'],
+          image: IMAGES.remeraHombres,
+          pos: '50% 22%',
+          description: 'Corte boxy de hombros caídos en jersey de algodón peinado 260 g/m² con lavado enzimático.',
+          material: '100% Algodón Peinado Heavyweight',
+          fit: 'Boxy Oversize Fit',
+          isNew: true,
+          isFeatured: true,
+        },
+        {
+          id: 'um-02',
+          name: 'Conjunto Urbano Minimal Beige',
+          categoryLabel: 'Mujeres · Buzos y camperas',
+          categories: ['mujeres', 'buzos-camperas', 'nuevos-ingresos'],
+          priceARS: 138500,
+          sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+          colors: ['Beige', 'Negro', 'Gris'],
+          image: IMAGES.conjuntoMujeres,
+          pos: '50% 20%',
+          description: 'Sastrería urbana contemporánea de caída fluida y tejido respirable en tono neutro.',
+          material: 'Mezcla de algodón, viscosa y lino',
+          fit: 'Relaxed Tailored Fit',
+          isNew: true,
+          isFeatured: true,
+        },
+        {
+          id: 'um-03',
+          name: 'Buzo Hoodie Heavyweight Melange',
+          categoryLabel: 'Buzos y camperas',
+          categories: ['hombres', 'mujeres', 'buzos-camperas', 'nuevos-ingresos'],
+          priceARS: 74900,
+          originalPriceARS: 92000,
+          sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+          colors: ['Gris', 'Negro', 'Beige', 'Blanco'],
+          image: IMAGES.buzoCampera,
+          pos: '50% 30%',
+          description: 'Buzo de frisa peinada 420 g/m² con estructura amplia, cuello y puños de rib reforzados.',
+          material: 'Algodón 85% · Poliéster 15% (Frisa 420 g)',
+          fit: 'Oversize Drop-Shoulder',
+          isFeatured: true,
+          isOffer: true,
+          offerLabel: '19% OFF',
+        },
+        {
+          id: 'um-04',
+          name: 'Campera Urbana Corte Amplio',
+          categoryLabel: 'Hombres · Buzos y camperas',
+          categories: ['hombres', 'mujeres', 'buzos-camperas', 'nuevos-ingresos'],
+          priceARS: 149000,
+          originalPriceARS: 179000,
+          sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+          colors: ['Negro', 'Beige', 'Gris'],
+          image: IMAGES.pantalonCargo,
+          pos: '50% 25%',
+          description: 'Prenda exterior urbana con tela resistente al viento y terminaciones minimalistas.',
+          material: 'Gabardina técnica hidrorepelente',
+          fit: 'Relaxed Boxy Fit',
+          isFeatured: true,
+          isOffer: true,
+          offerLabel: '17% OFF',
+        },
+        {
+          id: 'um-05',
+          name: 'Zapatillas Suede Urbanas Arena',
+          categoryLabel: 'Accesorios',
+          categories: ['hombres', 'mujeres', 'accesorios', 'nuevos-ingresos'],
+          priceARS: 156000,
+          sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+          colors: ['Beige', 'Blanco', 'Negro'],
+          image: IMAGES.zapatillas,
+          pos: '50% 55%',
+          description: 'Sneakers de perfil urbano con amortiguación liviana y detalles en gamuza natural.',
+          material: 'Cuero vacuno legítimo y gamuza',
+          fit: 'Horma anatómica unisex (36 al 45 AR)',
+          isFeatured: true,
+        },
+        {
+          id: 'um-06',
+          name: 'Pantalón Cargo Tailored Urbano',
+          categoryLabel: 'Pantalones',
+          categories: ['hombres', 'mujeres', 'pantalones'],
+          priceARS: 89500,
+          sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+          colors: ['Negro', 'Beige', 'Gris'],
+          image: IMAGES.pantalonCargo,
+          pos: '50% 70%',
+          description: 'Pantalón cargo de pierna amplia y bolsillos utilitarios ocultos en gabardina premium.',
+          material: 'Gabardina 98% algodón · 2% elastano',
+          fit: 'Wide Leg Fit',
+          isFeatured: true,
+        },
+        {
+          id: 'um-07',
+          name: 'Remera Esencial Heavyweight Blanca',
+          categoryLabel: 'Mujeres · Remeras',
+          categories: ['mujeres', 'hombres', 'remeras'],
+          priceARS: 38900,
+          originalPriceARS: 46500,
+          sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+          colors: ['Blanco', 'Negro', 'Beige'],
+          image: IMAGES.buzoCampera,
+          pos: '50% 25%',
+          description: 'Básico atemporal de cuello rib ancho que mantiene su estructura lavado tras lavado.',
+          material: '100% Algodón Orgánico 240 g/m²',
+          fit: 'Regular Relaxed Fit',
+          isOffer: true,
+          offerLabel: '16% OFF',
+        },
+        {
+          id: 'um-08',
+          name: 'Trench Urbano Editorial',
+          categoryLabel: 'Mujeres · Nuevos ingresos',
+          categories: ['mujeres', 'buzos-camperas', 'nuevos-ingresos'],
+          priceARS: 184000,
+          originalPriceARS: 225000,
+          sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+          colors: ['Beige', 'Negro'],
+          image: IMAGES.hero,
+          pos: '50% 25%',
+          description: 'Abrigo largo de entretiempo en gabardina repelente al agua diseñado para layering.',
+          material: 'Gabardina técnica 65% algodón · 35% poliéster',
+          fit: 'Oversize Longline',
+          isNew: true,
+          isOffer: true,
+          offerLabel: '18% OFF',
+        },
+        {
+          id: 'um-09',
+          name: 'Pack Accesorios & Gorro Urbano',
+          categoryLabel: 'Accesorios',
+          categories: ['hombres', 'mujeres', 'accesorios'],
+          priceARS: 52500,
+          originalPriceARS: 64000,
+          sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+          colors: ['Negro', 'Gris', 'Beige'],
+          image: IMAGES.accesorios,
+          pos: '50% 50%',
+          description: 'Complementos urbanos minimalistas diseñados para uso diario en ciudad.',
+          material: 'Nylon técnico y tejido acanalado',
+          fit: 'Talle único adaptable',
+          isOffer: true,
+          offerLabel: '18% OFF',
+        },
+      ];
+
+      const GALLERY_ITEMS = [
+        { img: IMAGES.hero, caption: 'Cápsula Arquitectura · Palermo Soho' },
+        { img: IMAGES.remeraHombres, caption: 'Remera Boxy Wash + Sastrero' },
+        { img: IMAGES.conjuntoMujeres, caption: 'Sastrería urbana en tonos neutros' },
+        { img: IMAGES.buzoCampera, caption: 'Layering: Frisa pesada 420 g' },
+        { img: IMAGES.pantalonCargo, caption: 'Wide-leg Cargo Tailored' },
+        { img: IMAGES.zapatillas, caption: 'Calzado urbano minimalista' },
+      ];
+
+      const state = {
+        category: 'todos',
+        size: 'all',
+        color: 'all',
+        sort: 'featured',
+        search: '',
+        cart: readStorage('um_cart_v1', []),
+        favorites: readStorage('um_favs_v1', []),
+        selections: {},
+      };
+
+      PRODUCTS.forEach((p) => {
+        state.selections[p.id] = {
+          size: p.sizes.includes('M') ? 'M' : p.sizes[0],
+          color: p.colors[0],
+        };
+      });
+
+      function readStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveStorage(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+      }
+
+      function formatARS(val) {
+        return new Intl.NumberFormat('es-AR', {
+          style: 'currency',
+          currency: 'ARS',
+          maximumFractionDigits: 0,
+        }).format(val);
+      }
+
+      function waUrl(text) {
+        return `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
+      }
+
+      function productWaMessage(p, size, color) {
+        return `Hola URBAN MODA! Me interesa consultar por: ${p.name} | Precio: ${formatARS(p.priceARS)} | Talle: ${size} | Color: ${color}. ¿Tienen stock?`;
+      }
+
+      function showToast(message) {
+        const stack = document.getElementById('toast-stack');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.innerHTML = `<span>✓ ${escapeHtml(message)}</span>`;
+        stack.appendChild(el);
+        setTimeout(() => { el.remove(); }, 3200);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      window.handleImgError = function (img, alt) {
+        const fallback = document.createElement('div');
+        fallback.className = 'img-fallback';
+        fallback.innerHTML = `<strong style="letter-spacing:0.12em; color:#111111;">URBAN MODA</strong><span style="margin-top:6px;">${escapeHtml(alt)}</span>`;
+        img.replaceWith(fallback);
+      };
+
+      function renderCategories() {
+        const grid = document.getElementById('categories-grid');
+        grid.innerHTML = CATEGORY_SECTIONS.map((cat) => {
+          const count = PRODUCTS.filter((p) => p.categories.includes(cat.slug)).length;
+          const activeClass = state.category === cat.slug ? 'active' : '';
+          const wideClass = cat.wide ? 'wide' : '';
+          return `
+            <button type="button" class="cat-card ${wideClass} ${activeClass}" data-cat-pick="${cat.slug}">
+              <img src="${cat.image}" alt="${escapeHtml(cat.title)}" style="object-position:${cat.pos};" loading="lazy" onerror="handleImgError(this, '${escapeHtml(cat.title)}')" />
+              <div class="cat-scrim" aria-hidden="true"></div>
+              <div class="cat-body">
+                <p class="cat-count">${count} prendas disponibles</p>
+                <h3 class="cat-title">${escapeHtml(cat.title)}</h3>
+                <p class="cat-sub">${escapeHtml(cat.subtitle)}</p>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-cat-pick]').forEach((btn) => {
+          btn.addEventListener('click', () => setCategory(btn.getAttribute('data-cat-pick'), true));
+        });
+      }
+
+      function renderTabs() {
+        const wrap = document.getElementById('category-tabs');
+        wrap.innerHTML = CATEGORY_TABS.map((t) => {
+          const active = state.category === t.slug ? 'active' : '';
+          return `<button type="button" class="tab-btn ${active}" role="tab" aria-selected="${state.category === t.slug}" data-tab="${t.slug}">${escapeHtml(t.label)}</button>`;
+        }).join('');
+
+        wrap.querySelectorAll('[data-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => setCategory(btn.getAttribute('data-tab'), false));
+        });
+      }
+
+      function getFilteredProducts() {
+        const q = state.search.trim().toLowerCase();
+        const filtered = PRODUCTS.filter((p) => {
+          if (state.category === 'ofertas') { if (!p.isOffer) return false; }
+          else if (state.category !== 'todos') { if (!p.categories.includes(state.category)) return false; }
+          if (state.size !== 'all' && !p.sizes.includes(state.size)) return false;
+          if (state.color !== 'all' && !p.colors.includes(state.color)) return false;
+          if (q) {
+            const text = `${p.name} ${p.categoryLabel} ${p.description} ${p.material} ${p.colors.join(' ')}`.toLowerCase();
+            if (!text.includes(q)) return false;
+          }
+          return true;
+        });
+
+        return filtered.sort((a, b) => {
+          if (state.sort === 'price-asc') return a.priceARS - b.priceARS;
+          if (state.sort === 'price-desc') return b.priceARS - a.priceARS;
+          if (state.sort === 'newest') return Number(Boolean(b.isNew)) - Number(Boolean(a.isNew));
+          return Number(Boolean(b.isFeatured)) - Number(Boolean(a.isFeatured));
+        });
+      }
+
+      function renderProducts() {
+        const items = getFilteredProducts();
+        const grid = document.getElementById('products-grid');
+        const countEl = document.getElementById('products-count');
+        const resetBtn = document.getElementById('reset-filters-btn');
+
+        countEl.textContent = `${items.length} ${items.length === 1 ? 'producto' : 'productos'}`;
+        const hasFilters = state.category !== 'todos' || state.size !== 'all' || state.color !== 'all' || state.search.trim() !== '';
+        resetBtn.classList.toggle('hidden', !hasFilters);
+
+        if (items.length === 0) {
+          grid.innerHTML = `
+            <div style="grid-column:1 / -1; background:#fff; border:1px solid var(--border); padding:48px 24px; text-align:center;">
+              <h3 style="font-size:18px;">No encontramos prendas con esos filtros</h3>
+              <p style="margin-top:8px; font-size:14px; color:var(--muted);">Probá limpiando alguno de los filtros para ver todo el catálogo.</p>
+              <button type="button" id="empty-reset-btn" class="btn-dark" style="margin-top:20px;">Ver todo el catálogo</button>
+            </div>
+          `;
+          document.getElementById('empty-reset-btn').addEventListener('click', resetFilters);
+          return;
+        }
+
+        grid.innerHTML = items.map((p) => {
+          const sel = state.selections[p.id];
+          const isFav = state.favorites.includes(p.id);
+          const tag = p.offerLabel || (p.isNew ? 'Nuevo ingreso' : '');
+          const linkWa = waUrl(productWaMessage(p, sel.size, sel.color));
+
+          return `
+            <article class="product-card" data-pid="${p.id}">
+              <div class="product-media">
+                <button type="button" data-open-detail="${p.id}" style="width:100%; height:100%; display:block;" aria-label="Ver detalle de ${escapeHtml(p.name)}">
+                  <img src="${p.image}" alt="${escapeHtml(p.name)}" style="object-position:${p.pos};" loading="lazy" onerror="handleImgError(this, '${escapeHtml(p.name)}')" />
+                </button>
+                ${tag ? `<span class="product-tag">${escapeHtml(tag)}</span>` : ''}
+                <button type="button" class="fav-btn" data-fav="${p.id}" aria-label="${isFav ? 'Quitar de favoritos' : 'Agregar a favoritos'}" aria-pressed="${isFav}">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="${isFav ? '#111111' : 'none'}" stroke="#111111" stroke-width="1.75"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                </button>
+              </div>
+
+              <div class="product-body">
+                <p class="product-cat">${escapeHtml(p.categoryLabel)}</p>
+                <button type="button" class="product-name" data-open-detail="${p.id}">${escapeHtml(p.name)}</button>
+                <div class="price-row">
+                  <span class="price-now tabular-nums">${formatARS(p.priceARS)}</span>
+                  ${p.originalPriceARS ? `<span class="price-old tabular-nums">${formatARS(p.originalPriceARS)}</span>` : ''}
+                </div>
+
+                <div class="swatch-row">
+                  <span>Color: <strong style="color:var(--ink);">${escapeHtml(sel.color)}</strong></span>
+                  <div class="swatches">
+                    ${p.colors.map((c) => `
+                      <button type="button" class="swatch ${sel.color === c ? 'active' : ''}" data-pick-color="${p.id}:${c}" style="background:${COLOR_MAP[c]};" aria-label="Color ${c}" title="${c}"></button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="sizes-label">
+                  <span>Talle</span>
+                  <strong style="color:var(--ink);">${sel.size}</strong>
+                </div>
+                <div class="sizes-grid">
+                  ${p.sizes.map((s) => `
+                    <button type="button" class="size-btn ${sel.size === s ? 'active' : ''}" data-pick-size="${p.id}:${s}">${s}</button>
+                  `).join('')}
+                </div>
+
+                <div class="card-actions">
+                  <button type="button" class="btn-dark" data-add-cart="${p.id}">Agregar al carrito</button>
+                  <a href="${linkWa}" target="_blank" rel="noopener noreferrer" class="btn-outline-dark">CONSULTAR POR WHATSAPP</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-fav]').forEach((b) => b.addEventListener('click', () => toggleFavorite(b.getAttribute('data-fav'))));
+        grid.querySelectorAll('[data-pick-size]').forEach((b) => b.addEventListener('click', () => {
+          const [pid, size] = b.getAttribute('data-pick-size').split(':');
+          state.selections[pid].size = size;
+          renderProducts();
+        }));
+        grid.querySelectorAll('[data-pick-color]').forEach((b) => b.addEventListener('click', () => {
+          const [pid, color] = b.getAttribute('data-pick-color').split(':');
+          state.selections[pid].color = color;
+          renderProducts();
+        }));
+        grid.querySelectorAll('[data-add-cart]').forEach((b) => b.addEventListener('click', () => {
+          const pid = b.getAttribute('data-add-cart');
+          const sel = state.selections[pid];
+          addToCart(pid, sel.size, sel.color);
+        }));
+        grid.querySelectorAll('[data-open-detail]').forEach((b) => b.addEventListener('click', () => openDetailModal(b.getAttribute('data-open-detail'))));
+      }
+
+      function toggleFavorite(pid) {
+        const p = PRODUCTS.find((item) => item.id === pid);
+        if (!p) return;
+        const idx = state.favorites.indexOf(pid);
+        if (idx > -1) {
+          state.favorites.splice(idx, 1);
+          showToast(`${p.name} eliminado de favoritos`);
+        } else {
+          state.favorites.push(pid);
+          showToast(`${p.name} guardado en favoritos`);
+        }
+        saveStorage('um_favs_v1', state.favorites);
+        updateHeaderCounts();
+        renderProducts();
+        renderFavoritesDrawer();
+      }
+
+      function addToCart(pid, size, color) {
+        const p = PRODUCTS.find((item) => item.id === pid);
+        if (!p) return;
+        const existing = state.cart.find((i) => i.id === pid && i.size === size && i.color === color);
+        if (existing) existing.qty += 1;
+        else state.cart.push({ id: pid, name: p.name, priceARS: p.priceARS, image: p.image, size, color, qty: 1 });
+
+        saveStorage('um_cart_v1', state.cart);
+        updateHeaderCounts();
+        renderCartDrawer();
+        showToast(`${p.name} (${size}) agregado al carrito`);
+      }
+
+      function updateHeaderCounts() {
+        const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+        document.getElementById('cart-count').textContent = `(${totalQty})`;
+        const favBadge = document.getElementById('favs-count');
+        favBadge.textContent = state.favorites.length;
+        favBadge.classList.toggle('hidden', state.favorites.length === 0);
+      }
+
+      function renderCartDrawer() {
+        const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+        const subtotal = state.cart.reduce((s, i) => s + i.priceARS * i.qty, 0);
+        document.getElementById('cart-drawer-title').textContent = `Tu carrito (${totalQty})`;
+
+        const remaining = Math.max(0, FREE_SHIPPING_ARS - subtotal);
+        const pct = Math.min(100, (subtotal / FREE_SHIPPING_ARS) * 100);
+        document.getElementById('cart-shipping-bar').innerHTML = `
+          <p>${remaining === 0 ? '¡Tenés envío gratis a todo el país!' : `Te faltan ${formatARS(remaining)} para envío gratis`}</p>
+          <div style="margin-top:8px; height:6px; background:rgba(0,0,0,0.1); border-radius:999px; overflow:hidden;">
+            <div style="height:100%; width:${pct}%; background:var(--ink);"></div>
+          </div>
+        `;
+
+        const list = document.getElementById('cart-items-list');
+        const footer = document.getElementById('cart-footer');
+
+        if (state.cart.length === 0) {
+          list.innerHTML = `<div style="padding:48px 0; text-align:center;"><p style="font-weight:600;">Tu carrito está vacío</p><p style="margin-top:8px; font-size:13px; color:var(--muted);">Sumá prendas del catálogo para consultar o finalizar tu pedido.</p></div>`;
+          footer.innerHTML = '';
+          return;
+        }
+
+        list.innerHTML = state.cart.map((item, idx) => `
+          <div class="drawer-item">
+            <img class="drawer-thumb" src="${item.image}" alt="${escapeHtml(item.name)}" />
+            <div style="flex:1; min-width:0; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div style="display:flex; justify-content:space-between; gap:8px;">
+                  <strong style="font-size:14px;">${escapeHtml(item.name)}</strong>
+                  <button type="button" data-del-cart="${idx}" aria-label="Eliminar" style="color:var(--subtle);">✕</button>
+                </div>
+                <p style="font-size:12px; color:var(--muted);">Talle ${item.size} · Color ${escapeHtml(item.color)}</p>
+              </div>
+              <div style="margin-top:10px; display:flex; align-items:center; justify-content:space-between;">
+                <div class="qty-box">
+                  <button type="button" data-qty="${idx}:-1" aria-label="Restar">−</button>
+                  <span class="tabular-nums">${item.qty}</span>
+                  <button type="button" data-qty="${idx}:1" aria-label="Sumar">+</button>
+                </div>
+                <strong class="tabular-nums" style="font-size:14px;">${formatARS(item.priceARS * item.qty)}</strong>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        const checkoutMsg = [
+          'Hola URBAN MODA! Quiero consultar y coordinar la compra de mi carrito:',
+          ...state.cart.map((i) => `- ${i.qty}x ${i.name} (Talle ${i.size}, Color ${i.color}) — ${formatARS(i.priceARS * i.qty)}`),
+          `Total estimado: ${formatARS(subtotal)}`,
+        ].join('\n');
+
+        footer.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <span style="font-size:13px; color:var(--muted);">Subtotal estimado</span>
+            <strong class="tabular-nums" style="font-size:20px;">${formatARS(subtotal)}</strong>
+          </div>
+          <a href="${waUrl(checkoutMsg)}" target="_blank" rel="noopener noreferrer" class="btn-dark" style="width:100%; height:44px;">FINALIZAR COMPRA POR WHATSAPP</a>
+          <button type="button" id="clear-cart-btn" style="width:100%; margin-top:10px; font-size:12px; color:var(--subtle);">Vaciar carrito</button>
+        `;
+
+        list.querySelectorAll('[data-del-cart]').forEach((b) => b.addEventListener('click', () => {
+          state.cart.splice(Number(b.getAttribute('data-del-cart')), 1);
+          saveStorage('um_cart_v1', state.cart);
+          updateHeaderCounts();
+          renderCartDrawer();
+        }));
+        list.querySelectorAll('[data-qty]').forEach((b) => b.addEventListener('click', () => {
+          const [idx, delta] = b.getAttribute('data-qty').split(':').map(Number);
+          state.cart[idx].qty += delta;
+          if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+          saveStorage('um_cart_v1', state.cart);
+          updateHeaderCounts();
+          renderCartDrawer();
+        }));
+        document.getElementById('clear-cart-btn').addEventListener('click', () => {
+          state.cart = [];
+          saveStorage('um_cart_v1', state.cart);
+          updateHeaderCounts();
+          renderCartDrawer();
+        });
+      }
+
+      function renderFavoritesDrawer() {
+        const favProducts = PRODUCTS.filter((p) => state.favorites.includes(p.id));
+        document.getElementById('favs-drawer-title').textContent = `Favoritos (${favProducts.length})`;
+        const list = document.getElementById('favs-items-list');
+
+        if (favProducts.length === 0) {
+          list.innerHTML = `<div style="padding:48px 0; text-align:center;"><p style="font-weight:600;">Todavía no guardaste favoritos</p><p style="margin-top:8px; font-size:13px; color:var(--muted);">Tocá el corazón en cualquier prenda para guardarla acá.</p></div>`;
+          return;
+        }
+
+        list.innerHTML = favProducts.map((p) => {
+          const sel = state.selections[p.id];
+          return `
+            <div class="drawer-item">
+              <img class="drawer-thumb" src="${p.image}" alt="${escapeHtml(p.name)}" />
+              <div style="flex:1; min-width:0; display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                  <div style="display:flex; justify-content:space-between; gap:8px;">
+                    <strong style="font-size:14px;">${escapeHtml(p.name)}</strong>
+                    <button type="button" data-unfav="${p.id}" aria-label="Quitar" style="color:var(--subtle);">✕</button>
+                  </div>
+                  <p class="tabular-nums" style="margin-top:4px; font-size:13px; font-weight:600;">${formatARS(p.priceARS)}</p>
+                </div>
+                <div style="margin-top:10px; display:flex; gap:8px;">
+                  <button type="button" class="btn-dark" style="flex:1; padding:8px 10px;" data-fav-cart="${p.id}">Al carrito</button>
+                  <a href="${waUrl(productWaMessage(p, sel.size, sel.color))}" target="_blank" rel="noopener noreferrer" class="btn-outline-dark">WhatsApp</a>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('[data-unfav]').forEach((b) => b.addEventListener('click', () => toggleFavorite(b.getAttribute('data-unfav'))));
+        list.querySelectorAll('[data-fav-cart]').forEach((b) => b.addEventListener('click', () => {
+          const pid = b.getAttribute('data-fav-cart');
+          const sel = state.selections[pid];
+          addToCart(pid, sel.size, sel.color);
+        }));
+      }
+
+      function openDetailModal(pid) {
+        const p = PRODUCTS.find((item) => item.id === pid);
+        if (!p) return;
+        const backdrop = document.getElementById('detail-backdrop');
+        const card = document.getElementById('detail-modal-card');
+        let modalSize = state.selections[p.id].size;
+        let modalColor = state.selections[p.id].color;
+
+        function paintModal() {
+          card.innerHTML = `
+            <button type="button" id="close-detail-btn" class="icon-btn" aria-label="Cerrar" style="position:absolute; top:12px; right:12px; background:rgba(250,249,246,0.92); z-index:2;">✕</button>
+            <div style="background:#EFECE6; min-height:360px;">
+              <img src="${p.image}" alt="${escapeHtml(p.name)}" style="width:100%; height:100%; object-fit:cover; object-position:${p.pos};" />
+            </div>
+            <div style="padding:28px; display:flex; flex-direction:column; justify-content:space-between; gap:20px;">
+              <div>
+                <p class="product-cat">${escapeHtml(p.categoryLabel)}</p>
+                <h2 style="margin-top:6px; font-size:22px;">${escapeHtml(p.name)}</h2>
+                <div class="price-row" style="margin-top:8px;">
+                  <span class="price-now tabular-nums" style="font-size:20px;">${formatARS(p.priceARS)}</span>
+                  ${p.originalPriceARS ? `<span class="price-old tabular-nums">${formatARS(p.originalPriceARS)}</span>` : ''}
+                </div>
+                <p style="margin-top:14px; font-size:13px; color:#44403C;">${escapeHtml(p.description)}</p>
+                <p style="margin-top:12px; font-size:12px; color:var(--muted);"><strong>Material:</strong> ${escapeHtml(p.material)}<br><strong>Calce:</strong> ${escapeHtml(p.fit)}</p>
+
+                <div class="swatch-row" style="margin-top:16px;">
+                  <span>Color: <strong style="color:var(--ink);">${escapeHtml(modalColor)}</strong></span>
+                  <div class="swatches">
+                    ${p.colors.map((c) => `<button type="button" class="swatch ${modalColor === c ? 'active' : ''}" data-m-color="${c}" style="background:${COLOR_MAP[c]};"></button>`).join('')}
+                  </div>
+                </div>
+                <div class="sizes-label"><span>Talle</span><strong style="color:var(--ink);">${modalSize}</strong></div>
+                <div class="sizes-grid">
+                  ${p.sizes.map((s) => `<button type="button" class="size-btn ${modalSize === s ? 'active' : ''}" data-m-size="${s}">${s}</button>`).join('')}
+                </div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <button type="button" id="m-add-cart" class="btn-dark" style="height:42px;">Agregar al carrito</button>
+                <a href="${waUrl(productWaMessage(p, modalSize, modalColor))}" target="_blank" rel="noopener noreferrer" class="btn-outline-dark" style="height:42px;">CONSULTAR POR WHATSAPP</a>
+              </div>
+            </div>
+          `;
+          card.querySelector('#close-detail-btn').addEventListener('click', () => backdrop.classList.add('hidden'));
+          card.querySelectorAll('[data-m-color]').forEach((b) => b.addEventListener('click', () => { modalColor = b.getAttribute('data-m-color'); paintModal(); }));
+          card.querySelectorAll('[data-m-size]').forEach((b) => b.addEventListener('click', () => { modalSize = b.getAttribute('data-m-size'); paintModal(); }));
+          card.querySelector('#m-add-cart').addEventListener('click', () => {
+            addToCart(p.id, modalSize, modalColor);
+            backdrop.classList.add('hidden');
+          });
+        }
+
+        paintModal();
+        backdrop.classList.remove('hidden');
+      }
+
+      function setCategory(slug, scroll) {
+        state.category = slug;
+        renderCategories();
+        renderTabs();
+        renderProducts();
+        if (scroll) document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetFilters() {
+        state.category = 'todos';
+        state.size = 'all';
+        state.color = 'all';
+        state.sort = 'featured';
+        state.search = '';
+        document.getElementById('filter-size').value = 'all';
+        document.getElementById('filter-color').value = 'all';
+        document.getElementById('sort-select').value = 'featured';
+        document.getElementById('catalog-search').value = '';
+        document.getElementById('header-search-input').value = '';
+        renderCategories();
+        renderTabs();
+        renderProducts();
+      }
+
+      function renderSocial() {
+        document.getElementById('social-links-bar').innerHTML = `
+          <a href="${SOCIAL_LINKS.instagram}" target="_blank" rel="noopener noreferrer" class="btn-outline-dark">Instagram ↗</a>
+          <a href="${SOCIAL_LINKS.tiktok}" target="_blank" rel="noopener noreferrer" class="btn-outline-dark">TikTok ↗</a>
+          <a href="${SOCIAL_LINKS.facebook}" target="_blank" rel="noopener noreferrer" class="btn-outline-dark">Facebook ↗</a>
+        `;
+        document.getElementById('footer-socials').innerHTML = `
+          <a href="${SOCIAL_LINKS.instagram}" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <span>·</span>
+          <a href="${SOCIAL_LINKS.tiktok}" target="_blank" rel="noopener noreferrer">TikTok</a>
+          <span>·</span>
+          <a href="${SOCIAL_LINKS.facebook}" target="_blank" rel="noopener noreferrer">Facebook</a>
+        `;
+        document.getElementById('social-gallery').innerHTML = GALLERY_ITEMS.map((g) => `
+          <a href="${SOCIAL_LINKS.instagram}" target="_blank" rel="noopener noreferrer" class="gallery-item">
+            <img src="${g.img}" alt="${escapeHtml(g.caption)}" loading="lazy" onerror="handleImgError(this, '${escapeHtml(g.caption)}')" />
+            <div class="gallery-overlay">
+              <p style="font-size:11px; font-weight:500;">${escapeHtml(g.caption)}</p>
+              <p style="font-size:10px; color:var(--sand); margin-top:2px;">@urbanmoda.ar</p>
+            </div>
+          </a>
+        `).join('');
+      }
+
+      function init() {
+        document.getElementById('hero-img').src = IMAGES.hero;
+        document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+        const generalWa = waUrl('Hola URBAN MODA! Quiero hacer una consulta sobre la colección.');
+        document.getElementById('floating-wa').href = generalWa;
+        document.getElementById('footer-wa-link').href = generalWa;
+
+        document.getElementById('close-banner-btn').addEventListener('click', () => document.getElementById('top-banner').classList.add('hidden'));
+        document.getElementById('toggle-search-btn').addEventListener('click', () => {
+          const wrap = document.getElementById('header-search-wrap');
+          wrap.classList.toggle('hidden');
+          if (!wrap.classList.contains('hidden')) document.getElementById('header-search-input').focus();
+        });
+        document.getElementById('toggle-mobile-menu').addEventListener('click', () => document.getElementById('mobile-nav').classList.toggle('hidden'));
+
+        document.querySelectorAll('[data-nav-cat], [data-jump-cat]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const cat = el.getAttribute('data-nav-cat') || el.getAttribute('data-jump-cat');
+            setCategory(cat, true);
+            document.getElementById('mobile-nav').classList.add('hidden');
+          });
+        });
+
+        document.getElementById('hero-new-btn').addEventListener('click', () => setCategory('nuevos-ingresos', true));
+
+        const syncSearch = (val) => {
+          state.search = val;
+          document.getElementById('catalog-search').value = val;
+          document.getElementById('header-search-input').value = val;
+          renderProducts();
+        };
+        document.getElementById('catalog-search').addEventListener('input', (e) => syncSearch(e.target.value));
+        document.getElementById('header-search-input').addEventListener('input', (e) => syncSearch(e.target.value));
+        document.getElementById('header-search-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          document.getElementById('header-search-wrap').classList.add('hidden');
+          document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('filter-size').addEventListener('change', (e) => { state.size = e.target.value; renderProducts(); });
+        document.getElementById('filter-color').addEventListener('change', (e) => { state.color = e.target.value; renderProducts(); });
+        document.getElementById('sort-select').addEventListener('change', (e) => { state.sort = e.target.value; renderProducts(); });
+        document.getElementById('reset-filters-btn').addEventListener('click', resetFilters);
+
+        const cartBackdrop = document.getElementById('cart-backdrop');
+        const favsBackdrop = document.getElementById('favs-backdrop');
+        const detailBackdrop = document.getElementById('detail-backdrop');
+
+        document.getElementById('open-cart-btn').addEventListener('click', () => { renderCartDrawer(); cartBackdrop.classList.remove('hidden'); });
+        document.getElementById('close-cart-btn').addEventListener('click', () => cartBackdrop.classList.add('hidden'));
+        cartBackdrop.addEventListener('click', (e) => { if (e.target === cartBackdrop) cartBackdrop.classList.add('hidden'); });
+
+        document.getElementById('open-favs-btn').addEventListener('click', () => { renderFavoritesDrawer(); favsBackdrop.classList.remove('hidden'); });
+        document.getElementById('close-favs-btn').addEventListener('click', () => favsBackdrop.classList.add('hidden'));
+        favsBackdrop.addEventListener('click', (e) => { if (e.target === favsBackdrop) favsBackdrop.classList.add('hidden'); });
+
+        detailBackdrop.addEventListener('click', (e) => { if (e.target === detailBackdrop) detailBackdrop.classList.add('hidden'); });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            cartBackdrop.classList.add('hidden');
+            favsBackdrop.classList.add('hidden');
+            detailBackdrop.classList.add('hidden');
+            document.getElementById('header-search-wrap').classList.add('hidden');
+            document.getElementById('mobile-nav').classList.add('hidden');
+          }
+        });
+
+        renderCategories();
+        renderTabs();
+        renderProducts();
+        renderSocial();
+        updateHeaderCounts();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
